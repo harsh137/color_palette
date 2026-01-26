@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useSession, signOut } from 'next-auth/react';
 import { useAuthContext } from '../context/AuthContext';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, Suspense } from 'react';
 import SearchBar from './SearchBar';
 
 export default function Header() {
@@ -39,7 +39,9 @@ export default function Header() {
 
                 {/* Search Bar - Hidden on small mobile, visible on md+ */}
                 <div className="hidden md:flex flex-1 justify-center max-w-2xl">
-                    <SearchBar />
+                    <Suspense fallback={<div className="w-full h-10 bg-gray-100 rounded-full animate-pulse" />}>
+                        <SearchBar />
+                    </Suspense>
                 </div>
             </div>
 
