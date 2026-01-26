@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
+import Script from 'next/script';
 
 import { AuthProvider } from '../context/AuthContext';
 import { Providers } from './Providers';
@@ -23,6 +24,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="scrollbar-hide">
       <body className={`${inter.className} scrollbar-hide`}>
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4241028884516312"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
         <Providers>
           <AuthProvider>
             <Header />
