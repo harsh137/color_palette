@@ -87,7 +87,8 @@ export default function CreatePalettePage() {
             });
 
             if (res.ok) {
-                router.push(`/palette/${encodeURIComponent(userId)}/${paletteId}`);
+                // Redirect to the new URL format without email
+                router.push(`/palette/${paletteId}`);
             } else {
                 alert('Failed to save palette');
             }

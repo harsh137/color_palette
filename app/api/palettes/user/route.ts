@@ -14,10 +14,11 @@ export async function GET(req: Request) {
             return NextResponse.json({ error: 'Email required' }, { status: 400 });
         }
 
-        // Find palettes created by this user
-        // We could also filter by "liked" if we want strictly liked ones, 
-        // but user said "custom palette... save in db". Usually "My Palettes" are created by me.
-        const palettes = await CustomPalette.find({ creatorId: email });
+        // Find palettes created by this user that are not deleted
+        const palettes = await CustomPalette.find({
+            creatorId: email,
+            isDeleted: { $ne: true }
+        });
 
         return NextResponse.json(palettes);
     } catch (error: any) {

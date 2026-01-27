@@ -26,13 +26,15 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
         await connectToDatabase();
         const { id } = await params;
 
-        // In a real app, verify session/ownership here! 
-        // For now, we assume the frontend only calls this if owner.
-        // Ideally: check session, find palette, check if palette.creatorId === session.user.id
+        // Soft delete: Set isDeleted flag instead of removing from database
+        // This preserves the palette for users who saved/liked it
+        const updated = await CustomPalette.findOneAndUpdate(
+            { id: id },
+            { isDeleted: true },
+            { new: true }
+        );
 
-        const deleted = await CustomPalette.findOneAndDelete({ id: id });
-
-        if (!deleted) {
+        if (!updated) {
             return NextResponse.json({ error: 'Not found' }, { status: 404 });
         }
 

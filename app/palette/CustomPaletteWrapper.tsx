@@ -48,14 +48,6 @@ export default function CustomPaletteWrapper({ userId, paletteId }: Props) {
 
     return (
         <div className="max-w-[1200px] mx-auto pb-20">
-            <div className="mb-6 flex items-center gap-2 text-sm text-gray-500">
-                <span>User</span>
-                <span>/</span>
-                <span className="text-gray-900 font-medium">{decodeURIComponent(userId)}</span>
-                <span>/</span>
-                <span>Custom Palette</span>
-            </div>
-
             <PaletteDetail palette={palette} />
         </div>
     );

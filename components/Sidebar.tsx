@@ -11,8 +11,11 @@ import { useAuthContext } from '../context/AuthContext';
 const NAV_ITEMS = [
     { label: 'New', href: '/', icon: Sparkles },
     { label: 'Popular', href: '/popular', icon: Trophy },
+    { label: 'Community', href: '/community', icon: UserCheck },
     { label: 'Create', href: '/create', icon: Plus },
     { label: 'Random', href: '/random', icon: Shuffle },
+    { label: 'Collection', href: '/collection', icon: Bookmark },
+    { label: 'My Palettes', href: '/my-palettes', icon: UserCheck },
 ];
 
 const TAGS = ['Pastel', 'Vintage', 'Retro', 'Neon', 'Gold', 'Light', 'Cold', 'Warm', 'Summer', 'Spring'];

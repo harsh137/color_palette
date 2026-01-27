@@ -37,25 +37,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PalettePage({ params }: Props) {
     const { slug } = await params;
 
-    // CASE 1: Standard Palette -> /palette/[id]
-    if (slug.length === 1) {
-        const id = slug[0];
-        const palette = PALETTES.find(p => p.id === id);
+    // Get the palette ID (first slug segment)
+    const id = slug[0];
 
-        if (!palette) {
-            return <div className="p-10 text-center">Palette not found</div>;
-        }
+    // CASE 1: Try to find in standard palettes
+    const palette = PALETTES.find(p => p.id === id);
 
+    if (palette) {
         return <PaletteDetail palette={palette} />;
     }
 
-    // CASE 2: Custom Palette -> /palette/[userId]/[paletteId]
-    if (slug.length >= 2) {
-        const userId = slug[0];
-        const paletteId = slug[1];
-
-        return <CustomPaletteWrapper userId={userId} paletteId={paletteId} />;
-    }
-
-    return <div className="p-10 text-center">Invalid URL</div>;
+    // CASE 2: Not found in standard palettes, try custom palettes
+    // This handles custom palettes with just /palette/[id]
+    return <CustomPaletteWrapper userId="" paletteId={id} />;
 }

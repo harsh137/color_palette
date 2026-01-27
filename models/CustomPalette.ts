@@ -35,6 +35,10 @@ const CustomPaletteSchema = new Schema({
         type: String, // Stores email or user ID
         required: true
     },
+    isDeleted: {
+        type: Boolean,
+        default: false
+    },
 }, { timestamps: true });
 
 const CustomPalette = models.CustomPalette || model('CustomPalette', CustomPaletteSchema);

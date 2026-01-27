@@ -80,9 +80,8 @@ export default function PaletteCard({ palette }: { palette: Palette }) {
     const isCustom = (palette as any).isCustom;
     const creatorId = (palette as any).creatorId;
 
-    const href = isCustom && creatorId
-        ? `/palette/${encodeURIComponent(creatorId)}/${palette.id}`
-        : `/palette/${palette.id}`;
+    // All palettes (custom and regular) use the same URL format
+    const href = `/palette/${palette.id}`;
 
     return (
         <div className="group relative flex flex-col pt-2 ">
@@ -143,6 +142,7 @@ export default function PaletteCard({ palette }: { palette: Palette }) {
                 </button>
 
                 {/* Show Delete if Creator, else Date */}
+                {/* Show Delete if Creator, else show Creator Name or Date */}
                 {isCustom && session?.user?.email === creatorId ? (
                     <button
                         onClick={async (e) => {
@@ -162,6 +162,11 @@ export default function PaletteCard({ palette }: { palette: Palette }) {
                     >
                         <Trash2 className="w-4 h-4" />
                     </button>
+                ) : isCustom && creatorId ? (
+                    <span className="text-gray-600 text-[10px] font-medium flex items-center gap-1">
+                        <span className="text-gray-400">by</span>
+                        <span className="text-gray-700 font-semibold">{creatorId.split('@')[0]}</span>
+                    </span>
                 ) : (
                     <span className="text-gray-400 text-[10px] font-medium">{palette.date}</span>
                 )}
