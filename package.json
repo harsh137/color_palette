@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@vercel/analytics": "^1.6.1",
     "lucide-react": "^0.563.0",
     "mongodb": "^6.21.0",
     "mongoose": "^8.21.0",

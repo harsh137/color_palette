@@ -1,4 +1,5 @@
 import './globals.css';
+import { Analytics } from "@vercel/analytics/next"
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import Header from '../components/Header';
@@ -36,6 +37,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.className} scrollbar-hide`}>
+        <Analytics />
         <Providers>
           <AuthProvider>
             <Header />
