@@ -168,7 +168,21 @@ export default function SearchBar() {
 
             {/* Dropdown Menu */}
             {isOpen && (
-                <div className="absolute top-full left-0 right-0 mt-3 bg-white rounded-2xl shadow-xl border border-gray-100 p-6 z-50 animate-fade-in-up">
+                <div className="fixed top-14 left-0 right-0 bottom-0 md:absolute md:inset-auto md:top-full md:left-0 md:right-0 mt-0 md:mt-3 bg-white md:rounded-2xl shadow-xl border-t md:border border-gray-100 p-6 z-50 animate-fade-in-up overflow-y-auto">
+
+                    {/* Mobile Close Header */}
+                    <div className="flex items-center justify-between md:hidden mb-6 sticky top-0 bg-white pb-2 border-b border-gray-100">
+                        <span className="text-lg font-bold text-gray-800">Filter</span>
+                        <button
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                setIsOpen(false);
+                            }}
+                            className="p-2 -mr-2 text-gray-500 bg-gray-100 rounded-full"
+                        >
+                            <X className="w-5 h-5" />
+                        </button>
+                    </div>
 
                     {/* Colors Section */}
                     <div className="mb-6">

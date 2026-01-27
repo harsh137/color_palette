@@ -98,20 +98,20 @@ export default function CreatePalettePage() {
     };
 
     return (
-        <div className="max-w-4xl mx-auto py-10 px-4">
-            <div className="flex items-center justify-between mb-8">
-                <h1 className="text-3xl font-bold text-gray-800">Create Palette</h1>
-                <div className="flex gap-4">
+        <div className="max-w-4xl mx-auto py-6 md:py-10 px-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 md:mb-8">
+                <h1 className="text-2xl md:text-3xl font-bold text-gray-800">Create Palette</h1>
+                <div className="flex gap-3">
                     <button
                         onClick={generateRandom}
-                        className="flex items-center gap-2 px-4 py-2 bg-gray-100 rounded-lg text-gray-700 hover:bg-gray-200 font-medium transition-colors"
+                        className="flex items-center justify-center gap-2 px-4 py-2 bg-gray-100 rounded-lg text-gray-700 hover:bg-gray-200 font-medium transition-colors text-sm md:text-base"
                     >
                         <RotateCcw className="w-4 h-4" />
                         Random
                     </button>
                     <button
                         onClick={savePalette}
-                        className="flex items-center gap-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium shadow-md transition-colors"
+                        className="flex items-center justify-center gap-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium shadow-md transition-colors text-sm md:text-base"
                     >
                         <Save className="w-4 h-4" />
                         Save

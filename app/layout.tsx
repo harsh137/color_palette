@@ -8,6 +8,7 @@ import Script from 'next/script';
 import { AuthProvider } from '../context/AuthContext';
 import { Providers } from './Providers';
 import LoginModal from '../components/LoginModal';
+import GoogleAd from '../components/GoogleAd';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -45,11 +46,9 @@ export default function RootLayout({
                 </main>
 
                 {/* Ad Sidebar - 25% on large screens */}
-                <aside className="hidden xl:flex w-[25%] flex-col gap-6 p-4 border-l border-gray-200 bg-white/50 shrink-0 min-h-[calc(100vh-64px)]">
-                  <div className="bg-gray-100/50 rounded-2xl h-[600px] flex flex-col items-center justify-center text-gray-400 border-2 border-dashed border-gray-200 sticky top-20">
-                    <span className="font-medium uppercase tracking-wider text-sm mb-2">Long Ad Space</span>
-                    <span className="text-xs text-gray-300">Vertical Banner (Skyscraper)</span>
-                  </div>
+                <aside className="hidden xl:flex w-[25%] flex-col gap-6 p-4 shrink-0 min-h-[calc(100vh-64px)]">
+                  <GoogleAd />
+
                 </aside>
               </div>
             </div>

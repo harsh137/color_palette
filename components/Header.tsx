@@ -1,6 +1,7 @@
 "use client";
 
-import { Search, Heart, User, LogOut } from 'lucide-react';
+import { Search, Heart, User, LogOut, Menu, X } from 'lucide-react';
+import { useUI } from '../context/UIContext';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useSession, signOut } from 'next-auth/react';
@@ -11,8 +12,10 @@ import SearchBar from './SearchBar';
 export default function Header() {
     const { data: session } = useSession();
     const { setShowLoginModal } = useAuthContext();
+    const { toggleSidebar } = useUI();
     const router = useRouter();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
     // Close dropdown when clicking outside
@@ -32,10 +35,18 @@ export default function Header() {
         <header className="fixed top-0 left-0 w-full h-16 bg-white border-b border-gray-100 z-50 flex items-center justify-between px-4 md:px-6">
             <div className="flex items-center gap-4 md:gap-8 flex-1">
                 {/* Logo */}
-                <Link href="/" className="flex items-center gap-2">
-                    <img src="/logo.png" alt="Color Palette" className="h-8 w-auto hidden" /> {/* Placeholder */}
-                    <span className="text-xl font-bold tracking-tight text-gray-800">Color Palette</span>
-                </Link>
+                <div className="flex items-center gap-4">
+                    <button
+                        onClick={toggleSidebar}
+                        className="p-2 -ml-2 hover:bg-gray-100 rounded-full lg:hidden text-gray-600"
+                    >
+                        <Menu className="w-6 h-6" />
+                    </button>
+                    <Link href="/" className="flex items-center gap-2">
+                        <img src="/logo.png" alt="Color Palette" className="h-8 w-auto hidden" /> {/* Placeholder */}
+                        <span className="text-xl font-bold tracking-tight text-gray-800">Color Palette</span>
+                    </Link>
+                </div>
 
                 {/* Search Bar - Hidden on small mobile, visible on md+ */}
                 <div className="hidden md:flex flex-1 justify-center max-w-2xl">
@@ -45,10 +56,28 @@ export default function Header() {
                 </div>
             </div>
 
+            {/* Mobile Search Overlay */}
+            {isSearchOpen && (
+                <div className="absolute inset-0 bg-white z-50 flex items-center px-4 md:hidden">
+                    <div className="flex-1 mr-4">
+                        <SearchBar />
+                    </div>
+                    <button
+                        onClick={() => setIsSearchOpen(false)}
+                        className="p-2 -mr-2 text-gray-500 hover:bg-gray-100 rounded-full"
+                    >
+                        <X className="w-5 h-5" />
+                    </button>
+                </div>
+            )}
+
             {/* Right Actions */}
             <div className="flex items-center gap-2 md:gap-4">
                 {/* Mobile Search Icon */}
-                <button className="md:hidden p-2 hover:bg-gray-100 rounded-full transition-colors">
+                <button
+                    onClick={() => setIsSearchOpen(true)}
+                    className="md:hidden p-2 hover:bg-gray-100 rounded-full transition-colors"
+                >
                     <Search className="w-5 h-5 text-gray-600" />
                 </button>
 

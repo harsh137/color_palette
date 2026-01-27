@@ -205,8 +205,16 @@ export default function PaletteDetail({ palette }: { palette: Palette }) {
                                 )}
                             </div>
                         ) : (
-                            <div className="h-full flex flex-col items-center justify-center text-gray-400 py-2">
-                                <p>Hover over a color to see details</p>
+                            <div className="animate-in fade-in duration-200">
+                                <h3 className="text-sm font-semibold text-gray-500 mb-3 uppercase tracking-wider">Palette Colors</h3>
+                                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                    {palette.colors.map((color) => (
+                                        <div key={color} className="flex items-center gap-2 group cursor-pointer" onClick={() => handleCopy(color)}>
+                                            <div className="w-8 h-8 rounded-lg shadow-sm border border-gray-100" style={{ backgroundColor: color }} />
+                                            <span className="font-mono text-gray-600 text-sm group-hover:text-gray-900">{color}</span>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         )}
                     </div>
@@ -215,30 +223,30 @@ export default function PaletteDetail({ palette }: { palette: Palette }) {
                     <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-12">
 
                         {/* Actions */}
-                        <div className="flex items-center gap-4">
+                        <div className="grid grid-cols-3 gap-2 w-full md:w-auto md:flex md:gap-4">
                             <button
                                 onClick={toggleLike}
-                                className={`flex items-center gap-2 px-6 py-3 rounded-xl border transition-all font-medium shadow-sm ${liked
+                                className={`flex items-center justify-center gap-2 px-3 md:px-6 py-3 rounded-xl border transition-all font-medium shadow-sm ${liked
                                     ? 'border-red-200 bg-red-50 text-red-600'
                                     : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-700'
                                     }`}
                             >
                                 <Heart className={`w-5 h-5 ${liked ? 'fill-current' : ''}`} />
-                                <span>{likesCount}</span>
+                                <span className="text-sm md:text-base">{likesCount}</span>
                             </button>
                             <button
                                 onClick={handleDownload}
-                                className="flex items-center gap-2 px-6 py-3 rounded-xl border border-gray-200 hover:border-gray-300 hover:bg-gray-50 transition-all font-medium text-gray-700 shadow-sm"
+                                className="flex items-center justify-center gap-2 px-3 md:px-6 py-3 rounded-xl border border-gray-200 hover:border-gray-300 hover:bg-gray-50 transition-all font-medium text-gray-700 shadow-sm"
                             >
                                 <Download className="w-5 h-5" />
-                                <span>Image</span>
+                                <span className="text-sm md:text-base">Image</span>
                             </button>
                             <button
                                 onClick={handleLink}
-                                className="flex items-center gap-2 px-6 py-3 rounded-xl border border-gray-200 hover:border-gray-300 hover:bg-gray-50 transition-all font-medium text-gray-700 shadow-sm"
+                                className="flex items-center justify-center gap-2 px-3 md:px-6 py-3 rounded-xl border border-gray-200 hover:border-gray-300 hover:bg-gray-50 transition-all font-medium text-gray-700 shadow-sm"
                             >
                                 {linkCopied ? <Check className="w-5 h-5 text-green-600" /> : <LinkIcon className="w-5 h-5" />}
-                                <span>{linkCopied ? 'Linked!' : 'Link'}</span>
+                                <span className="text-sm md:text-base">{linkCopied ? 'Linked!' : 'Link'}</span>
                             </button>
                         </div>
 
