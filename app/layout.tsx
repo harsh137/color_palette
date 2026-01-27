@@ -15,10 +15,37 @@ import GoogleAd from '../components/GoogleAd';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Color Palette - Color Hunt Clone',
-  description: 'Hand-picked color palettes for your inspiration.',
+  title: 'Color Palette - Discover & Create Stunning Color Schemes',
+  description: 'The ultimate color palette generator and library for designers and artists. Discover thousands of trendy, hand-picked color schemes. Create, save, and export beautiful palettes for web design, branding, and digital art with ease.',
+  keywords: [
+    'color palette', 'color schemes', 'color combinations', 'hex codes', 'rgb values', 'cmyk colors', 'hsl values', 'web design colors', 'ui design palettes', 'graphic design resources',
+    'design inspiration', 'color theory', 'color wheel', 'brand identity colors', 'visual identity', 'mood board colors', 'aesthetic colors', 'creative color ideas',
+    'pastel color palettes', 'neon colors', 'vintage color schemes', 'retro color palettes', 'dark mode colors', 'light mode themes', 'monochromatic palettes', 'analogous colors', 'complementary colors', 'split complementary',
+    'triadic color schemes', 'tetradic colors', 'warm color palettes', 'cool color tones', 'earth tones', 'neutral color palettes', 'muted colors', 'bright color schemes', 'saturated colors', 'desaturated tones',
+    'high contrast colors', 'grayscale palettes', 'black and white themes', 'gradient colors', 'minimalist colors', 'modern color schemes', 'boho color palettes', 'cyberpunk colors', 'vaporwave aesthetic', 'material design colors',
+    'flat design colors', 'nature inspired colors', 'ocean color schemes', 'sunset palettes', 'forest colors', 'desert tones', 'autumn color palettes', 'spring color trends', 'summer color themes', 'winter colors',
+    'christmas color palettes', 'halloween colors', 'valentine\'s day colors', 'wedding color schemes', 'holiday colors', 'website background colors', 'app interface colors', 'logo color ideas', 'branding palettes', 'interior design colors',
+    'fashion color trends', 'digital art colors', 'illustration palettes', 'instagram feed colors', 'pinterest color trends', 'presentation colors', 'printing colors', 'corporate colors', 'startup brand colors', 'professional color schemes',
+    'luxury colors', 'kids color palettes', 'masculine colors', 'feminine colors', 'accessibility safe colors', 'color blindness friendly', 'color palette generator', 'random color generator', 'color picker tool', 'hex to rgb converter',
+    'save color palettes', 'share color schemes', 'export palette image', 'download color palette', 'copy hex codes', 'css color variables', 'tailwind css colors', 'color visualization', 'color matching tool', 'free color resources'
+  ],
+  openGraph: {
+    title: 'Color Palette - Discover & Create Stunning Color Schemes',
+    description: 'The ultimate color palette generator and library for designers and artists. Discover thousands of hand-picked color schemes for your next project.',
+    type: 'website',
+    url: 'https://colorspalette.in/',
+    siteName: 'Color Palette',
+    images: [
+      {
+        url: 'http://colorspalette.in/logo.png',
+        width: 1200,
+        height: 630,
+        alt: 'Color Palette - Design Inspiration',
+      },
+    ],
+  },
   icons: {
-    icon: '/logo.png',
+    icon: 'http://colorspalette.in/logo.png',
   },
 };
 

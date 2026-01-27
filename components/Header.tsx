@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, Heart, User, LogOut, Menu, X } from 'lucide-react';
+import { Search, Heart, User, LogOut, Menu, X, Info } from 'lucide-react';
 import { useUI } from '../context/UIContext';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -80,6 +80,10 @@ export default function Header() {
                 >
                     <Search className="w-5 h-5 text-gray-600" />
                 </button>
+
+                <Link href="/about" className="p-2 hover:bg-gray-100 rounded-full transition-colors hidden sm:block group" title="About">
+                    <Info className="w-6 h-6 text-gray-600 group-hover:text-blue-600 transition-colors" />
+                </Link>
 
                 <Link href="/collection" className="p-2 hover:bg-gray-100 rounded-full transition-colors hidden sm:block group">
                     <Heart className="w-6 h-6 text-gray-600 group-hover:text-red-500 transition-colors" />
