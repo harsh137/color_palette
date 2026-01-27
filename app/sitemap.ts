@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { PALETTES } from '../data/palettes';
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return [

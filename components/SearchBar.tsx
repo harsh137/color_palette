@@ -108,7 +108,7 @@ export default function SearchBar() {
         <div className="relative w-full max-w-2xl" ref={wrapperRef}>
             {/* Input Wrapper */}
             <div
-                className="flex flex-wrap items-center gap-2 w-full min-h-[48px] px-2 py-1.5 rounded-full bg-gray-100/50 hover:bg-white focus-within:bg-white border focus-within:border-gray-300 focus-within:shadow-sm border-transparent transition-all cursor-text"
+                className="flex items-center gap-2 w-full min-h-[48px] px-2 py-1.5 rounded-full bg-gray-100/50 hover:bg-white focus-within:bg-white border focus-within:border-gray-300 focus-within:shadow-sm border-transparent transition-all cursor-text overflow-hidden"
                 onClick={() => {
                     inputRef.current?.focus();
                     setIsOpen(true);
@@ -116,42 +116,44 @@ export default function SearchBar() {
             >
                 <Search className="w-5 h-5 text-gray-400 ml-2 shrink-0" />
 
-                {/* Selected Tags Chips */}
-                {selectedTags.map(tag => {
-                    const chipColor = getChipColor(tag);
-                    return (
-                        <span key={tag} className="flex items-center gap-1.5 bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium border border-gray-200">
-                            {chipColor && (
-                                <span
-                                    className="w-3 h-3 rounded-full border border-black/5"
-                                    style={{ backgroundColor: chipColor }}
-                                />
-                            )}
-                            {tag}
-                            <button
-                                className="text-gray-400 hover:text-gray-600 ml-1"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    removeTag(tag);
-                                }}
-                            >
-                                <X className="w-3.5 h-3.5" />
-                            </button>
-                        </span>
-                    );
-                })}
+                <div className="flex flex-1 items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth min-w-0">
+                    {/* Selected Tags Chips */}
+                    {selectedTags.map(tag => {
+                        const chipColor = getChipColor(tag);
+                        return (
+                            <span key={tag} className="flex items-center gap-1.5 bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium border border-gray-200 shrink-0 whitespace-nowrap">
+                                {chipColor && (
+                                    <span
+                                        className="w-3 h-3 rounded-full border border-black/5 shrink-0"
+                                        style={{ backgroundColor: chipColor }}
+                                    />
+                                )}
+                                {tag}
+                                <button
+                                    className="text-gray-400 hover:text-gray-600 ml-1"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        removeTag(tag);
+                                    }}
+                                >
+                                    <X className="w-3.5 h-3.5" />
+                                </button>
+                            </span>
+                        );
+                    })}
 
-                {/* Actual Input */}
-                <input
-                    ref={inputRef}
-                    type="text"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    onKeyDown={handleKeyDown}
-                    onFocus={() => setIsOpen(true)}
-                    placeholder={selectedTags.length === 0 ? "Search palettes..." : "Add tag"}
-                    className="flex-1 min-w-[80px] h-8 bg-transparent border-none outline-none text-sm text-gray-700 placeholder-gray-400"
-                />
+                    {/* Actual Input */}
+                    <input
+                        ref={inputRef}
+                        type="text"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        onKeyDown={handleKeyDown}
+                        onFocus={() => setIsOpen(true)}
+                        placeholder={selectedTags.length === 0 ? "Search palettes..." : "Add tag"}
+                        className="flex-1 min-w-[80px] h-8 bg-transparent border-none outline-none text-sm text-gray-700 placeholder-gray-400 shrink-0"
+                    />
+                </div>
 
                 {selectedTags.length > 0 && (
                     <button
@@ -159,7 +161,7 @@ export default function SearchBar() {
                             e.stopPropagation();
                             updateSearch([]);
                         }}
-                        className="p-1 hover:bg-gray-200 rounded-full mr-2"
+                        className="p-1 hover:bg-gray-200 rounded-full mr-2 shrink-0"
                     >
                         <X className="w-4 h-4 text-gray-400" />
                     </button>
@@ -168,21 +170,9 @@ export default function SearchBar() {
 
             {/* Dropdown Menu */}
             {isOpen && (
-                <div className="fixed top-14 left-0 right-0 bottom-0 md:absolute md:inset-auto md:top-full md:left-0 md:right-0 mt-0 md:mt-3 bg-white md:rounded-2xl shadow-xl border-t md:border border-gray-100 p-6 z-50 animate-fade-in-up overflow-y-auto">
+                <div className="w-full mt-4 md:absolute md:inset-auto md:top-full md:left-0 md:right-0 md:mt-3 bg-white md:rounded-2xl md:shadow-xl md:border md:border-gray-100 p-0 md:p-6 z-50 animate-fade-in-up">
 
-                    {/* Mobile Close Header */}
-                    <div className="flex items-center justify-between md:hidden mb-6 sticky top-0 bg-white pb-2 border-b border-gray-100">
-                        <span className="text-lg font-bold text-gray-800">Filter</span>
-                        <button
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                setIsOpen(false);
-                            }}
-                            className="p-2 -mr-2 text-gray-500 bg-gray-100 rounded-full"
-                        >
-                            <X className="w-5 h-5" />
-                        </button>
-                    </div>
+                    {/* Mobile Close Header - Removed as it's now handled by Header or not needed inline */}
 
                     {/* Colors Section */}
                     <div className="mb-6">

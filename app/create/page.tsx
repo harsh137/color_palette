@@ -138,42 +138,53 @@ export default function CreatePalettePage() {
 
                 {/* Editor Controls */}
                 <div className="flex flex-col gap-6">
-                    <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-                        <h3 className="text-lg font-semibold mb-4 text-gray-700">Edit Color {activeColorIndex + 1}</h3>
-
-                        <div className="flex items-center gap-4 mb-6">
-                            <div
-                                className="w-20 h-20 rounded-xl shadow-inner border border-gray-200"
-                                style={{ backgroundColor: colors[activeColorIndex] }}
-                            />
-                            <div className="flex-1">
-                                <label className="block text-sm font-medium text-gray-500 mb-1">Color Picker</label>
-                                <input
-                                    type="color"
-                                    value={colors[activeColorIndex]}
-                                    onChange={handleColorChange}
-                                    className="w-full h-10 rounded cursor-pointer"
-                                />
-                            </div>
+                    <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex flex-col gap-6">
+                        <div className="flex items-center justify-between">
+                            <h3 className="text-lg font-bold text-gray-800">Edit Color {activeColorIndex + 1}</h3>
+                            <div className="w-8 h-8 rounded-full border border-gray-200 shadow-sm" style={{ backgroundColor: colors[activeColorIndex] }} />
                         </div>
 
+                        {/* Large Color Trigger Area */}
+                        <div className="relative w-full h-40 rounded-xl shadow-inner border border-gray-200 overflow-hidden group cursor-pointer">
+                            <div
+                                className="absolute inset-0 w-full h-full transition-colors duration-200"
+                                style={{ backgroundColor: colors[activeColorIndex] }}
+                            />
+
+                            {/* Overlay Text */}
+                            <div className="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/20 transition-colors pointer-events-none">
+                                <span className="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold text-gray-700 shadow-sm">
+                                    Tap to Change
+                                </span>
+                            </div>
+
+                            {/* Hidden System Trigger */}
+                            <input
+                                type="color"
+                                value={colors[activeColorIndex]}
+                                onChange={handleColorChange}
+                                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                            />
+                        </div>
+
+                        {/* Hex Input */}
                         <div>
-                            <label className="block text-sm font-medium text-gray-500 mb-1">Hex Code</label>
+                            <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Hex Code</label>
                             <div className="relative">
-                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">#</span>
+                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">#</span>
                                 <input
                                     type="text"
                                     value={colors[activeColorIndex].replace('#', '')}
                                     onChange={(e) => handleHexChange({ target: { value: '#' + e.target.value.replace('#', '') } } as any)}
-                                    className="w-full pl-8 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono uppercase"
+                                    className="w-full pl-10 pr-4 py-3 border-2 border-gray-100 rounded-xl focus:border-blue-500 focus:ring-0 text-lg font-mono font-medium text-gray-800 uppercase transition-colors"
                                     maxLength={7}
                                 />
                             </div>
                         </div>
                     </div>
 
-                    <div className="bg-blue-50 rounded-xl p-4 text-sm text-blue-700">
-                        <p>💡 Tip: Click on any color bar on the left to select it for editing.</p>
+                    <div className="bg-blue-50 rounded-xl p-4 text-sm text-blue-700 leading-relaxed border border-blue-100">
+                        <p><strong>Pro Tip:</strong> Click any color block on the left (or top on mobile) to switch which color you are editing.</p>
                     </div>
                 </div>
             </div>

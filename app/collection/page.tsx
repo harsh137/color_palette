@@ -4,11 +4,20 @@ import PaletteGrid from '../../components/PaletteGrid';
 import { useSession } from 'next-auth/react';
 import { PALETTES } from '../../data/palettes';
 import { useAuthContext } from '../../context/AuthContext';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 
 export default function CollectionPage() {
-    const { data: session, status } = useSession();
+    const { data: session, status, update } = useSession();
     const { setShowLoginModal } = useAuthContext();
+    const hasSyncSession = useRef(false);
+
+    // Sync session on mount to ensure we have latest likes
+    useEffect(() => {
+        if (status === 'authenticated' && !hasSyncSession.current) {
+            update();
+            hasSyncSession.current = true;
+        }
+    }, [status, update]);
 
     // Load custom palettes from localStorage
     const [customPalettes, setCustomPalettes] = useState<any[]>([]);

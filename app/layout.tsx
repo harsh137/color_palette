@@ -2,7 +2,7 @@ import './globals.css';
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Righteous } from 'next/font/google';
 import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
 import Script from 'next/script';
@@ -13,6 +13,11 @@ import LoginModal from '../components/LoginModal';
 import GoogleAd from '../components/GoogleAd';
 
 const inter = Inter({ subsets: ['latin'] });
+const righteous = Righteous({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-righteous',
+});
 
 export const metadata: Metadata = {
   title: 'Color Palette - Discover & Create Stunning Color Schemes',
@@ -49,6 +54,12 @@ export const metadata: Metadata = {
   },
 };
 
+import BottomNav from '../components/BottomNav';
+
+// ... (imports remain)
+
+// ...
+
 export default function RootLayout({
   children,
 }: {
@@ -63,16 +74,16 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className={`${inter.className} scrollbar-hide`}>
+      <body className={`${inter.className} ${righteous.variable} scrollbar-hide`}>
         <SpeedInsights />
         <Analytics />
         <Providers>
           <AuthProvider>
             <Header />
-            <div className="flex pt-16 min-h-screen bg-[#f7f7f7]">
+            <div className="flex pt-16 min-h-screen bg-[#f7f7f7] pb-20 lg:pb-0">
               <Sidebar />
 
-              <div className="flex flex-1 lg:ml-64 max-w-[1600px] mx-auto w-full">
+              <div className="flex flex-1 lg:ml-[280px] max-w-[1600px] mx-auto w-full">
                 {/* Main Content Area - 75% on large screens */}
                 <main className="flex-1 p-4 md:p-6 lg:p-3 w-full lg:w-[75%]">
                   {children}
@@ -85,6 +96,7 @@ export default function RootLayout({
                 </aside>
               </div>
             </div>
+            <BottomNav />
             <LoginModal />
           </AuthProvider>
         </Providers>

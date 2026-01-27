@@ -34,17 +34,30 @@ export default function Header() {
     return (
         <header className="fixed top-0 left-0 w-full h-16 bg-white border-b border-gray-100 z-50 flex items-center justify-between px-4 md:px-6">
             <div className="flex items-center gap-4 md:gap-8 flex-1">
-                {/* Logo */}
                 <div className="flex items-center gap-4">
-                    <button
-                        onClick={toggleSidebar}
-                        className="p-2 -ml-2 hover:bg-gray-100 rounded-full lg:hidden text-gray-600"
+                    <Link
+                        href="/"
+                        className="flex items-center gap-2 group relative"
+                        onMouseMove={(e) => {
+                            const rect = e.currentTarget.getBoundingClientRect();
+                            const x = e.clientX - rect.left;
+                            const y = e.clientY - rect.top;
+                            e.currentTarget.style.setProperty('--x', `${x}px`);
+                            e.currentTarget.style.setProperty('--y', `${y}px`);
+                        }}
                     >
-                        <Menu className="w-6 h-6" />
-                    </button>
-                    <Link href="/" className="flex items-center gap-2">
-                        <img src="/logo.png" alt="Color Palette" className="h-8 w-auto block" />
-                        <span className="text-xl font-bold tracking-tight text-gray-800">Color Palette</span>
+                        <img src="/logo.png" alt="Color Palette" className="h-16 w-auto block transition-transform duration-300 group-hover:rotate-12" />
+                        <span
+                            className="text-2xl font-black tracking-normal uppercase text-transparent font-righteous drop-shadow-sm transition-all duration-75"
+                            style={{
+                                backgroundImage: 'radial-gradient(circle at var(--x, 50%) var(--y, 50%), #2563eb, #9333ea, #db2777)',
+                                backgroundClip: 'text',
+                                WebkitBackgroundClip: 'text',
+                                backgroundSize: '150% 150%'
+                            }}
+                        >
+                            Color Palette
+                        </span>
                     </Link>
                 </div>
 
@@ -58,16 +71,18 @@ export default function Header() {
 
             {/* Mobile Search Overlay */}
             {isSearchOpen && (
-                <div className="absolute inset-0 bg-white z-50 flex items-center px-4 md:hidden">
-                    <div className="flex-1 mr-4">
-                        <SearchBar />
+                <div className="fixed inset-0 bg-white z-[60] flex flex-col md:hidden overflow-y-auto">
+                    <div className="flex items-start p-4 bg-white sticky top-0 z-10 border-b border-gray-100">
+                        <div className="flex-1 mr-4 min-w-0">
+                            <SearchBar />
+                        </div>
+                        <button
+                            onClick={() => setIsSearchOpen(false)}
+                            className="p-2 -mr-2 text-gray-500 hover:bg-gray-100 rounded-full shrink-0"
+                        >
+                            <X className="w-5 h-5" />
+                        </button>
                     </div>
-                    <button
-                        onClick={() => setIsSearchOpen(false)}
-                        className="p-2 -mr-2 text-gray-500 hover:bg-gray-100 rounded-full"
-                    >
-                        <X className="w-5 h-5" />
-                    </button>
                 </div>
             )}
 

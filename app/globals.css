@@ -20,6 +20,10 @@ body {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  .font-righteous {
+    font-family: var(--font-righteous), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
 }
 
 html.scrollbar-hide,
