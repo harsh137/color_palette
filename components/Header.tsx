@@ -43,7 +43,7 @@ export default function Header() {
                         <Menu className="w-6 h-6" />
                     </button>
                     <Link href="/" className="flex items-center gap-2">
-                        <img src="/logo.png" alt="Color Palette" className="h-8 w-auto hidden" /> {/* Placeholder */}
+                        <img src="/logo.png" alt="Color Palette" className="h-8 w-auto block" />
                         <span className="text-xl font-bold tracking-tight text-gray-800">Color Palette</span>
                     </Link>
                 </div>

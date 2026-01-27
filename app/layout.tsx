@@ -15,6 +15,9 @@ const inter = Inter({ subsets: ['latin'] });
 export const metadata: Metadata = {
   title: 'Color Palette - Color Hunt Clone',
   description: 'Hand-picked color palettes for your inspiration.',
+  icons: {
+    icon: '/logo.png',
+  },
 };
 
 export default function RootLayout({
