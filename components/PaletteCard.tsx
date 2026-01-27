@@ -86,7 +86,7 @@ export default function PaletteCard({ palette }: { palette: Palette }) {
 
     return (
         <div className="group relative flex flex-col pt-2 ">
-            <Link href={href} className="block rounded-t-[12px] overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 bg-white border border-gray-100/50 border-b-0 relative">
+            <div className="block rounded-t-[12px] overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 bg-white border border-gray-100/50 border-b-0 relative">
                 {/* Custom Badge */}
                 {isCustom && (
                     <div className="absolute top-2 right-2 z-10 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center shadow-md border-2 border-white">
@@ -114,7 +114,7 @@ export default function PaletteCard({ palette }: { palette: Palette }) {
                                             key={idx}
                                             className={`${heightClass} relative group/color`}
                                             style={{ backgroundColor: color }}
-                                            onClick={(e) => { e.preventDefault(); handleCopy(color); }}
+                                            onClick={(e) => { e.stopPropagation(); handleCopy(color); }}
                                         >
                                             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/color:opacity-100 transition-opacity bg-black/10">
                                                 <span className="text-white text-xs font-semibold uppercase tracking-wider font-mono">
@@ -128,10 +128,10 @@ export default function PaletteCard({ palette }: { palette: Palette }) {
                         );
                     })()}
                 </div>
-            </Link>
+            </div>
 
-            {/* Meta Data Bar - OUTSIDE Link */}
-            <div className="h-12 bg-white flex items-center justify-between px-3 rounded-b-[12px] border border-gray-100/50 border-t-0 shadow-sm">
+            {/* Meta Data Bar - Wrapped in Link for navigation */}
+            <Link href={href} className="h-12 bg-white flex items-center justify-between px-3 rounded-b-[12px] border border-gray-100/50 border-t-0 shadow-sm hover:bg-gray-50 transition-colors">
                 <button
                     onClick={(e) => { e.preventDefault(); toggleLike(e); }}
                     className={`flex items-center gap-1.5 px-2 py-1 rounded-md border border-gray-200/50 shadow-sm transition-all
@@ -165,7 +165,7 @@ export default function PaletteCard({ palette }: { palette: Palette }) {
                 ) : (
                     <span className="text-gray-400 text-[10px] font-medium">{palette.date}</span>
                 )}
-            </div>
+            </Link>
 
             {/* Tags overlay (Absolute to the whole card container) */}
             <div className="absolute top-4 left-0 -translate-y-full opacity-0 group-hover:opacity-100 group-hover:translate-y-[-4px] transition-all duration-300 pointer-events-none px-1">
